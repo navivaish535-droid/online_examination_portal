@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamPortal | Online Examination System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" onclick="navigate('home');return false;"><span class="brand-mark">E</span> ExamPortal</a>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+  <nav id="mainNav">
+    <button class="nav-link active" data-page="home" onclick="navigate('home')">Home</button>
+    <button class="nav-link" data-page="about" onclick="navigate('about')">About</button>
+    <button class="nav-link" data-page="courses" onclick="navigate('courses')">Courses</button>
+    <button class="nav-link" data-page="exams" onclick="navigate('exams')">Exams</button>
+    <button class="nav-link" data-page="results" onclick="navigate('results')">Results</button>
+    <button class="nav-link" data-page="leaderboard" onclick="navigate('leaderboard')">Leaderboard</button>
+    <button class="nav-link" data-page="contact" onclick="navigate('contact')">Contact</button>
+  </nav>
+  <div class="auth-actions" id="authActions">
+    <button class="btn btn-ghost" onclick="navigate('signin')">Sign In</button>
+    <button class="btn btn-primary" onclick="navigate('signup')">Sign Up</button>
+  </div>
+  <div class="user-actions hidden" id="userActions">
+    <span id="navUser"></span>
+    <button class="btn btn-ghost" onclick="navigate('profile')">Profile</button>
+    <button class="btn btn-primary" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<main class="shell">
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">LEARN • PRACTICE • ACHIEVE</span>
+        <h1>Your knowledge.<br><em>Your next achievement.</em></h1>
+        <p>Take online tests, track your progress and build confidence with ExamPortal.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-large" onclick="startFromHome()">Explore Exams</button>
+          <button class="btn btn-light btn-large" onclick="navigate('about')">Learn More</button>
+        </div>
+        <div class="hero-note">✓ Timed tests &nbsp; ✓ Instant results &nbsp; ✓ Progress tracking</div>
+      </div>
+      <div class="hero-card">
+        <div class="mini-label">YOUR LEARNING SPACE</div>
+        <div class="hero-score">01 <span>/ 06</span></div>
+        <div class="hero-line"></div>
+        <h3>Start where you are.</h3>
+        <p>Every attempt helps you improve.</p>
+        <div class="mini-tags"><span>Practice</span><span>Assess</span><span>Grow</span></div>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <article class="stat-card"><span class="stat-icon">◎</span><strong>Timed exams</strong><small>Practice within a time limit</small></article>
+      <article class="stat-card"><span class="stat-icon">↗</span><strong>Instant results</strong><small>Review your score after submission</small></article>
+      <article class="stat-card"><span class="stat-icon">✦</span><strong>Track progress</strong><small>See your exam history</small></article>
+    </div>
+    <div class="section-heading"><div><span class="eyebrow">GET STARTED</span><h2>Choose your next step</h2></div></div>
+    <div class="card-grid">
+      <article class="feature-card"><span class="feature-number">01</span><h3>Take an exam</h3><p>Answer multiple-choice questions and submit when you are ready.</p><button class="text-button" onclick="startFromHome()">View exams →</button></article>
+      <article class="feature-card"><span class="feature-number">02</span><h3>Check your results</h3><p>Review completed attempts, marks and percentage.</p><button class="text-button" onclick="navigate('results')">View results →</button></article>
+      <article class="feature-card"><span class="feature-number">03</span><h3>Meet the leaders</h3><p>Compare scores on the demo leaderboard.</p><button class="text-button" onclick="navigate('leaderboard')">Leaderboard →</button></article>
+    </div>
+  </section>
+
+  <section id="about" class="page">
+    <div class="page-heading"><span class="eyebrow">ABOUT EXAMPORTAL</span><h1>Examinations made simpler.</h1><p>One place to practise, assess and monitor learning progress.</p></div>
+    <div class="content-panel"><h2>Who we are</h2><p>ExamPortal is a user-friendly online examination platform designed to make assessments simple, efficient and accessible. Students can create an account, explore available exams, answer multiple-choice questions, manage their time and view their results after submission. The platform also provides progress tracking, a leaderboard and downloadable completion certificates for eligible demo exams. Our goal is to help learners test their knowledge, identify areas for improvement and build confidence through regular practice.</p></div>
+  </section>
+
+  <section id="courses" class="page">
+    <div class="page-heading"><span class="eyebrow">LEARNING PATHS</span><h1>Explore courses</h1><p>Choose a topic to practise your fundamentals.</p></div>
+    <div class="card-grid" id="courseGrid"></div>
+  </section>
+
+  <section id="exams" class="page">
+    <div class="page-heading"><span class="eyebrow">ASSESSMENTS</span><h1>Available exams</h1><p>Select an exam to read its instructions and begin.</p></div>
+    <div id="examCatalog" class="card-grid"></div>
+  </section>
+
+  <section id="signin" class="page narrow">
+    <div class="form-card"><span class="eyebrow">WELCOME BACK</span><h1>Sign in</h1><p>Enter your account details to continue.</p>
+      <form onsubmit="signIn(event)">
+        <label>Email address<input id="signinEmail" type="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="signinPassword" type="password" required placeholder="Enter password"></label>
+        <button class="btn btn-primary full" type="submit">Sign In</button>
+      </form>
+      <p class="form-foot">New to ExamPortal? <button class="inline-link" onclick="navigate('signup')">Create an account</button></p>
+      <div class="demo-note"><strong>Demo admin:</strong> admin@examportal.demo / Admin123!</div>
+    </div>
+  </section>
+
+  <section id="signup" class="page narrow">
+    <div class="form-card"><span class="eyebrow">JOIN EXAMPORTAL</span><h1>Create account</h1><p>Register as a student to start practising.</p>
+      <form onsubmit="signUp(event)">
+        <label>Full name<input id="signupName" required maxlength="60" placeholder="Your full name"></label>
+        <label>Email address<input id="signupEmail" type="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="signupPassword" type="password" minlength="6" required placeholder="At least 6 characters"></label>
+        <button class="btn btn-primary full" type="submit">Create Account</button>
+      </form>
+      <p class="form-foot">Already registered? <button class="inline-link" onclick="navigate('signin')">Sign in</button></p>
+    </div>
+  </section>
+
+  <section id="dashboard" class="page">
+    <div class="page-heading"><span class="eyebrow">YOUR OVERVIEW</span><h1 id="dashboardGreeting">Student dashboard</h1><p>Welcome to your learning space.</p></div>
+    <div class="stats-grid">
+      <article class="stat-card"><small>Exams completed</small><strong id="dashAttempts">0</strong></article>
+      <article class="stat-card"><small>Average score</small><strong id="dashAverage">0%</strong></article>
+      <article class="stat-card"><small>Passed exams</small><strong id="dashPassed">0</strong></article>
+    </div>
+    <div class="content-panel"><div class="section-heading"><h2>Quick actions</h2></div><div class="button-row"><button class="btn btn-primary" onclick="navigate('exams')">Browse exams</button><button class="btn btn-light" onclick="navigate('results')">My results</button><button class="btn btn-light" onclick="navigate('profile')">Edit profile</button></div></div>
+    <div class="content-panel"><h2>Recent attempts</h2><div id="dashboardRecent"></div></div>
+  </section>
+
+  <section id="profile" class="page narrow">
+    <div class="form-card"><span class="eyebrow">ACCOUNT SETTINGS</span><h1>My profile</h1><p>Update your display name and email address.</p>
+      <form onsubmit="saveProfile(event)">
+        <label>Full name<input id="profileName" required maxlength="60"></label>
+        <label>Email address<input id="profileEmail" type="email" required></label>
+        <button class="btn btn-primary full" type="submit">Save profile</button>
+      </form>
+      <p class="muted">For this frontend demo, profile data is stored in this browser only.</p>
+    </div>
+  </section>
+
+  <section id="instructions" class="page narrow">
+    <div class="form-card"><span class="eyebrow">BEFORE YOU BEGIN</span><h1 id="instructionTitle">Exam instructions</h1>
+      <ul class="instruction-list"><li>Read each question carefully.</li><li>Choose one answer for each question.</li><li>You can move between questions before submitting.</li><li>The exam submits automatically when the timer reaches zero.</li><li>Each correct answer earns one mark. There is no negative marking.</li></ul>
+      <div class="info-strip" id="instructionMeta"></div>
+      <div class="button-row"><button class="btn btn-primary" onclick="beginSelectedExam()">Start exam</button><button class="btn btn-light" onclick="navigate('exams')">Go back</button></div>
+    </div>
+  </section>
+
+  <section id="exam" class="page">
+    <div class="exam-top"><div><span class="eyebrow">EXAM IN PROGRESS</span><h1 id="examTitle">Online exam</h1></div><div class="timer-box">TIME LEFT <strong id="timer">20:00</strong></div></div>
+    <div class="exam-layout">
+      <div class="content-panel question-panel">
+        <div class="question-meta"><span id="questionCount">Question 1</span><span id="answeredCount">0 answered</span></div>
+        <div class="progress-track"><div id="examProgress"></div></div>
+        <h2 id="questionText"></h2>
+        <div id="answerOptions" class="answer-options"></div>
+        <div class="button-row question-controls"><button class="btn btn-light" onclick="moveQuestion(-1)">← Previous</button><button class="btn btn-light" onclick="toggleReview()">⚑ Mark for review</button><button class="btn btn-primary" onclick="moveQuestion(1)">Next →</button></div>
+      </div>
+      <aside class="content-panel palette-panel"><h3>Question palette</h3><p class="muted">Green = answered</p><div id="questionPalette" class="palette"></div><button class="btn btn-danger full" onclick="submitExam(false)">Submit exam</button></aside>
+    </div>
+  </section>
+
+  <section id="results" class="page">
+    <div class="page-heading"><span class="eyebrow">PERFORMANCE</span><h1>Result history</h1><p>Your completed exam attempts.</p></div>
+    <div class="content-panel"><div id="resultsTable"></div></div>
+  </section>
+
+  <section id="leaderboard" class="page">
+    <div class="page-heading"><span class="eyebrow">TOP PERFORMERS</span><h1>Leaderboard</h1><p>Highest scores recorded in this browser demo.</p></div>
+    <div class="content-panel"><div id="leaderboardTable"></div></div>
+  </section>
+
+  <section id="certificate" class="page">
+    <div class="page-heading"><span class="eyebrow">ACHIEVEMENT</span><h1>Your certificate</h1><p>Print or save this certificate as a PDF.</p></div>
+    <div id="certificatePaper" class="certificate">
+      <div class="certificate-inner"><span class="certificate-brand">EXAMPORTAL</span><div class="certificate-rule"></div><p class="certificate-kicker">CERTIFICATE OF COMPLETION</p><h1>Certificate</h1><p>This is proudly presented to</p><h2 id="certName">Student Name</h2><p>for completing the examination</p><h3 id="certExam">Exam title</h3><p>with a score of <strong id="certScore">0%</strong></p><div class="certificate-footer"><span>ExamPortal<br><small>Online Examination System</small></span><span id="certDate"></span></div></div>
+    </div>
+    <div class="button-row center"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button><button class="btn btn-light" onclick="navigate('results')">Back to results</button></div>
+  </section>
+
+  <section id="admin" class="page">
+    <div class="page-heading"><span class="eyebrow">ADMINISTRATION</span><h1>Admin dashboard</h1><p>Create and manage the demo question bank.</p></div>
+    <div class="content-panel">
+      <h2 id="questionFormTitle">Add a question</h2>
+      <form id="adminQuestionForm" onsubmit="saveQuestion(event)">
+        <label>Exam<select id="adminExamSelect"></select></label>
+        <label>Question<input id="adminQuestion" required placeholder="Enter question"></label>
+        <div class="admin-options">
+          <label>Option A<input id="opt0" required></label><label>Option B<input id="opt1" required></label>
+          <label>Option C<input id="opt2" required></label><label>Option D<input id="opt3" required></label>
+        </div>
+        <label>Correct answer<select id="adminCorrect"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select></label>
+        <div class="button-row"><button class="btn btn-primary" type="submit">Save question</button><button class="btn btn-light" type="button" onclick="resetQuestionForm()">Clear</button></div>
+      </form>
+    </div>
+    <div class="content-panel"><h2>Manage questions</h2><div id="adminQuestionList"></div></div>
+  </section>
+
+  <section id="contact" class="page narrow">
+    <div class="form-card"><span class="eyebrow">WE'RE HERE TO HELP</span><h1>Contact us</h1><p>Send a message to the ExamPortal demo team.</p>
+      <form onsubmit="sendContact(event)">
+        <label>Your name<input id="contactName" required></label>
+        <label>Email address<input id="contactEmail" type="email" required></label>
+        <label>Message<textarea id="contactMessage" rows="4" required></textarea></label>
+        <button class="btn btn-primary full" type="submit">Send message</button>
+      </form>
+      <p class="muted">Demo only: this form displays a confirmation; it does not send an email.</p>
+    </div>
+  </section>
+</main>
+
+<footer><span>© 2026 ExamPortal</span><span>Online Examination System • Learning demo</span></footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
